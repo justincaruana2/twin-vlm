@@ -1,0 +1,8 @@
+# Table IV severity grading. Pfirmann here; Modic via --set data.grade_scheme=modic.
+extends = "main.toml"
+name = "twinvlm_spider_grade"
+
+[data]
+dataset = "spider"
+modality = "mri"
+grade_scheme = "pfirmann"

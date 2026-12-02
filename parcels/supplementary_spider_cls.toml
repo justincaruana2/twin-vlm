@@ -1,0 +1,8 @@
+# Table III SPIDER degenerative classification.
+extends = "main.toml"
+name = "twinvlm_spider_cls"
+
+[data]
+dataset = "spider"
+modality = "mri"
+grade_scheme = "degenerative"

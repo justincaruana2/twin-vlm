@@ -1,0 +1,11 @@
+# Table IX contrastive-hierarchy study.
+# Arms set cse_levels here, e.g. ["global"] or ["global", "regional"].
+extends = "main.toml"
+name = "twinvlm_ablation_contrastive_hierarchy"
+
+[data]
+modality = "mri"
+grade_scheme = "degenerative"
+
+[model]
+cse_levels = ["global", "regional", "local"]

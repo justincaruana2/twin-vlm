@@ -1,0 +1,8 @@
+# Table VIII cumulative-component study on MRI degenerative classification.
+# Arms via --set model.use_text_refinement / model.cse_levels / model.use_deformation.
+extends = "main.toml"
+name = "twinvlm_ablation_components_cls"
+
+[data]
+modality = "mri"
+grade_scheme = "degenerative"

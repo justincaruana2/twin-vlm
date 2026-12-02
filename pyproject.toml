@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "twinvlm"
+version = "0.1.0"
+description = "Language-guided patient-specific spinal digital twins for detection and severity grading of spondylosis"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+keywords = ["spinal-imaging", "digital-twin", "vision-language", "segmentation", "severity-grading"]
+dependencies = [
+    "torch>=2.1",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "scikit-learn>=1.2",
+    "pandas>=2.0",
+    "pydantic>=2.5",
+]
+
+[project.optional-dependencies]
+nifti = ["nibabel>=5.0"]
+text = ["transformers>=4.30"]
+dev = ["pytest>=7.4", "ruff>=0.5", "black>=24.0", "isort>=5.12", "mypy>=1.8", "pre-commit>=3.5", "PyYAML>=6.0"]
+
+[project.scripts]
+twinvlm = "twinvlm.counter.main:main"
+
+[tool.setuptools.packages.find]
+include = ["twinvlm*"]
+
+[tool.setuptools.package-data]
+twinvlm = ["py.typed"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+known_first_party = ["twinvlm", "appraisals"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C4"]
+ignore = ["B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["twinvlm", "appraisals"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+plugins = ["pydantic.mypy"]
+warn_return_any = false
+disallow_untyped_calls = false
+files = ["twinvlm"]
+
+[[tool.mypy.overrides]]
+module = ["nibabel.*", "transformers.*", "scipy.*", "sklearn.*", "timm.*", "pandas.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["appraisals"]
+addopts = "-q"

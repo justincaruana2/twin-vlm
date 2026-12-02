@@ -1,0 +1,11 @@
+# Table VI cross-dataset generalisation VerSe -> CTSpine1K (no fine-tune).
+# Dataset-specific loading must be connected before this configuration can run.
+extends = "main.toml"
+name = "twinvlm_cross_dataset"
+
+[data]
+dataset = "ctspine1k"
+modality = "ct"
+root = "data/ctspine1k"
+split = "test"
+grade_scheme = "degenerative"

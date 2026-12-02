@@ -1,0 +1,84 @@
+name = "twinvlm_main"
+seed = 1234
+
+[data]
+dataset = "verse"
+modality = "ct"
+input_size = 128
+voxel_mm = 1.0
+hu_clip = [-1000.0, 1500.0]
+grade_scheme = "degenerative"
+data_fraction = 1.0
+batch_size = 4
+num_workers = 4
+split = "train"
+
+[data.augment]
+enabled = true
+rotation_deg = 15.0
+scale_min = 0.85
+scale_max = 1.15
+translation_mm = 10.0
+elastic = true
+gamma_min = 0.7
+gamma_max = 1.5
+noise_sigma = 0.05
+
+[model]
+patch_size = 16
+dim = 768
+depth = 12
+heads = 12
+mlp_ratio = 4.0
+dropout = 0.1
+text_dim = 768
+text_encoder = "bioclinicalbert"
+text_tokens = 24
+regions = 5
+categories = 3
+seg_classes = 4
+num_classes = 2
+pfirmann_classes = 5
+modic_classes = 4
+deform_hidden = 128
+template_points = 256
+use_text_refinement = true
+use_deformation = true
+cse_levels = ["global", "regional", "local"]
+
+[loss]
+tau = 0.07
+lambda_g = 1.0
+lambda_r = 0.5
+lambda_l = 0.3
+alpha = 0.5
+beta = 1.0
+gamma = 0.01
+label_smoothing = 0.1
+
+[optim]
+lr = 1e-3
+warmup_start_lr = 1e-4
+warmup_epochs = 10
+weight_decay = 1e-2
+beta1 = 0.9
+beta2 = 0.999
+eps = 1e-8
+epochs = 300
+scheduler = "cosine"
+
+[train]
+grad_accum = 4
+world_size = 4
+precision = "fp16"
+amp = true
+ema_decay = 0.999
+grad_clip = 1.0
+log_every = 10
+ckpt_dir = "checkpoints"
+device = "auto"
+
+[evaluation]
+bootstrap_iters = 1000
+ci_alpha = 0.05
+surface_tolerance_mm = 2.0

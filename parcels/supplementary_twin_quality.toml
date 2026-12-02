@@ -1,0 +1,8 @@
+# Table V digital-twin geometric quality on SPIDER.
+extends = "main.toml"
+name = "twinvlm_twin_quality"
+
+[data]
+dataset = "spider"
+modality = "mri"
+grade_scheme = "pfirmann"

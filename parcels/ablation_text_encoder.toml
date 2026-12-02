@@ -1,0 +1,11 @@
+# Table X text-encoder study.
+# Arms via --set model.text_encoder=bert-base|biobert|clinicalbert|bioclinicalbert
+extends = "main.toml"
+name = "twinvlm_ablation_text_encoder"
+
+[data]
+modality = "mri"
+grade_scheme = "degenerative"
+
+[model]
+text_encoder = "bioclinicalbert"

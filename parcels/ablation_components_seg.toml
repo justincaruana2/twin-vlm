@@ -1,0 +1,10 @@
+# Table VII cumulative-component study on CT segmentation.
+# Arms are produced with overrides, e.g.:
+#   --set model.use_text_refinement=false
+#   --set model.use_deformation=false
+extends = "main.toml"
+name = "twinvlm_ablation_components_seg"
+
+[data]
+modality = "ct"
+grade_scheme = "degenerative"

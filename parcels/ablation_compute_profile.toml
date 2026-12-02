@@ -1,0 +1,8 @@
+# Table XII computational-efficiency profile at the reported 128^3 input.
+extends = "main.toml"
+name = "twinvlm_ablation_compute_profile"
+
+[data]
+modality = "ct"
+input_size = 128
+batch_size = 1

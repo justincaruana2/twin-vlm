@@ -1,0 +1,8 @@
+# Table II SPIDER lumbar-MRI segmentation (vertebra / disc / canal).
+extends = "main.toml"
+name = "twinvlm_spider_seg"
+
+[data]
+dataset = "spider"
+modality = "mri"
+grade_scheme = "degenerative"

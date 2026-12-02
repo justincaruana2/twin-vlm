@@ -1,0 +1,10 @@
+# Table I VerSe 2020 CT segmentation on the real dataset.
+# Dataset-specific loading must be connected before this configuration can run.
+extends = "main.toml"
+name = "twinvlm_verse_real"
+
+[data]
+dataset = "verse"
+modality = "ct"
+root = "data/verse2020"
+grade_scheme = "degenerative"
